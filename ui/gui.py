@@ -154,7 +154,7 @@ def main(page: ft.Page):
 
     layout = ft.Column(controls=[
         view_schedule,
-        ft.Container(content=ft.Text('made by: Aleksey q_cold and uroka09'),padding=15,alignment=ft.alignment.center,)
+        ft.Container(content=ft.Text('made by: Aleksey Q_cold and uroka09'),padding=15,alignment=ft.alignment.center,)
         ],expand=True)
 
     page.add(dialog_window, layout)
