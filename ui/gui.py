@@ -9,7 +9,7 @@ import flet as ft
 
 
 def main(page: ft.Page):
-    page.window.width=800
+    page.window.width=770
     page.window.height=700
     page.title = 'ШколоZVOн'
 
