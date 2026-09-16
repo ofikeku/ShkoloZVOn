@@ -1,12 +1,13 @@
 import datetime
 import threading
 import time
+from data.music import MusicHandler
 from typing import Optional, Callable
 
 
 class TimerMusic:
     def __init__(self, time_music_callback: Callable, args: list,
-                 list_time_music: list = ["9:15", "10:10", "11:10", "12:05", "13:10", "22:40", "14:43", "15:08",'15:11']):
+                 list_time_music: list):
         self.list_time_music = list_time_music
         self.thread_music: Optional[threading.Thread] = None
         self.is_running = False
@@ -37,7 +38,7 @@ class TimerMusic:
                 if i == timer:
                     if self.time_music_callback:
                         try:
-                            self.time_music_callback(self.args[0], self.args[1])
+                            self.time_music_callback(MusicHandler().random_music(), self.args[1])
                             time.sleep(self.time_playing)
                         except Exception as e:
                             print(e)

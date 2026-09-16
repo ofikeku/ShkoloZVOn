@@ -1,12 +1,11 @@
 import random
-from pathlib import Path
 
 from config import MUSIC_PATH
 
 
 class MusicHandler:
     def __init__(self):
-        self.path_music = self.path_music = Path(__file__).parent / MUSIC_PATH
+        self.path_music = self.path_music = MUSIC_PATH
         print(self.path_music)
         self.list_music = []
         print(self.path_music.is_dir())

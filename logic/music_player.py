@@ -1,5 +1,5 @@
 import pygame
-from pathlib import Path
+
 
 pygame.mixer.init()
 
