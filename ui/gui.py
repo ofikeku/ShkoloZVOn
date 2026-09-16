@@ -11,7 +11,6 @@ import flet as ft
 def main(page: ft.Page):
     page.window.width=700
     page.window.height=700
-    page.padding = 0
     page.title = 'ШколоZVOн'
 
     global tim, edit_mod
@@ -150,11 +149,12 @@ def main(page: ft.Page):
     view_schedule = ft.Row(
         controls=[
             main_column,
-            ft.Column(controls=[ft.CupertinoFilledButton("Создать новое расписание", on_click=get_clicked)],)],expand=True)
+            ft.Column(controls=[ft.CupertinoFilledButton("Создать новое расписание", on_click=get_clicked)],)],expand=True
+    )
 
     layout = ft.Column(controls=[
         view_schedule,
-        ft.Container(content=ft.Text('школозвон'),padding=15,alignment=ft.alignment.center,)
+        ft.Container(content=ft.Text('made by: Aleksey q_cold and uroka09'),padding=15,alignment=ft.alignment.center,)
         ],expand=True)
 
     page.add(dialog_window, layout)
