@@ -1,3 +1,5 @@
+from flet.core import alignment
+
 from data.сall_schedule import get_all_schedule, create_schedule, return_bells, delite_schedule, edit_schedule
 from logic.timer import TimerMusic
 from logic.music_player import MusicPlayer
@@ -8,7 +10,8 @@ import flet as ft
 
 def main(page: ft.Page):
     page.window.width=700
-
+    page.window.height=700
+    page.padding = 0
     page.title = 'ШколоZVOн'
 
     global tim, edit_mod
@@ -136,27 +139,25 @@ def main(page: ft.Page):
                 schedule_zvonkov.append(timetable.value)
                 create_schedule(timetable.value, list_bells)
 
-        # Вместо создания нового ft.Row, мы просто обновляем список элементов внутри main_column!
         main_column.controls = start()
 
         page.close(dialog_window)
         timetable.value = ''
         page.update()
 
-    # Создаем фиксированную колонку для расписаний
-    main_column = ft.Column(controls=start(), height=page.window.height)
+    main_column = ft.Column(controls=start(), height=page.window.height,)
 
-    # Главный каркас страницы, который мы НЕ меняем динамически, а только обновляем его внутренности
     view_schedule = ft.Row(
-        [
+        controls=[
             main_column,
-            ft.Column(controls=[ft.Row([ft.CupertinoFilledButton("Создать новое расписание", on_click=get_clicked)],
-                                       alignment=ft.MainAxisAlignment.END, )], height=page.window.height)
-        ]
-    )
+            ft.Column(controls=[ft.CupertinoFilledButton("Создать новое расписание", on_click=get_clicked)],)],expand=True)
 
-    # Добавляем на страницу сам интерфейс И диалоговое окно (один раз!)
-    page.add(view_schedule, dialog_window)
+    layout = ft.Column(controls=[
+        view_schedule,
+        ft.Container(content=ft.Text('школозвон'),padding=15,alignment=ft.alignment.center,)
+        ],expand=True)
+
+    page.add(dialog_window, layout)
 
 
 ft.app(target=main)
