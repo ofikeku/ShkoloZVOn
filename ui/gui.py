@@ -1,4 +1,4 @@
-from flet.core import alignment
+from flet_core import alignment
 
 from data.сall_schedule import get_all_schedule, create_schedule, return_bells, delite_schedule, edit_schedule
 from logic.timer import TimerMusic
@@ -9,7 +9,7 @@ import flet as ft
 
 
 def main(page: ft.Page):
-    page.window.width=700
+    page.window.width=800
     page.window.height=700
     page.title = 'ШколоZVOн'
 
@@ -21,7 +21,7 @@ def main(page: ft.Page):
     print(schedule_zvonkov)
     schedule = []
 
-    # Перенесли определение bell_list и dialog_window наверх, чтобы функции их видели
+
     bell_list = ft.Column(
         [
             ft.TextField(label='Название расписания'),
@@ -154,7 +154,7 @@ def main(page: ft.Page):
 
     layout = ft.Column(controls=[
         view_schedule,
-        ft.Container(content=ft.Text('made by: Aleksey, Q_cold'),padding=15,alignment=ft.alignment.center,)
+        ft.Container(content=ft.Text('made by: ofikeku , uroka09'),padding=15,alignment=ft.alignment.center,)
         ],expand=True)
 
     page.add(dialog_window, layout)
