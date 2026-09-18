@@ -12,6 +12,7 @@ def main(page: ft.Page):
     page.window.width=770
     page.window.height=700
     page.title = 'ШколоZVOн'
+    page.window.resizable =False
 
     global tim, edit_mod
     edit_mod = False
