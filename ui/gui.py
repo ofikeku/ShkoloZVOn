@@ -85,6 +85,7 @@ def main(page: ft.Page):
         page.update()
 
     def click_edit(e):
+        tim.stop()
         global edit_mod
         edit_mod = True
         timetable.value = e.control.data
