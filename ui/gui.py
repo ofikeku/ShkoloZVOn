@@ -1,5 +1,3 @@
-from flet_core import alignment
-
 from data.сall_schedule import get_all_schedule, create_schedule, return_bells, delite_schedule, edit_schedule
 from logic.timer import TimerMusic
 from logic.music_player import MusicPlayer
@@ -84,7 +82,10 @@ def main(page: ft.Page):
         page.update()
 
     def click_edit(e):
-        tim.stop()
+        try:
+            tim.stop()
+        except NameError:
+            pass
         global edit_mod
         edit_mod = True
         timetable.value = e.control.data
