@@ -3,14 +3,30 @@ from logic.timer import TimerMusic
 from logic.music_player import MusicPlayer
 from data.music import MusicHandler
 
+import pystray
+from PIL import Image
+import threading
+import os
+
 import flet as ft
+
+app_page: ft.Page | None = None
+tray_icon: pystray.Icon | None = None
 
 
 def main(page: ft.Page):
+    page.window.icon = "1.ico"
+    global app_page
+    app_page = page
+
+
+
     page.window.width = 770
     page.window.height = 700
     page.title = 'ШколоZVOн'
     page.window.resizable = False
+    page.window.prevent_close = True
+
 
     global tim, edit_mod
     edit_mod = False
@@ -30,6 +46,14 @@ def main(page: ft.Page):
         height=450,
         scroll=ft.ScrollMode.AUTO
     )
+
+    def on_window_event(e):
+        if e.data == "close" or str(e.type) == "WindowEventType.CLOSE":
+            page.window.visible = False
+            page.update()
+            start_tray()
+
+    page.window.on_event = on_window_event
 
     def close_dialog(e):
         page.close(dialog_window)
@@ -105,8 +129,18 @@ def main(page: ft.Page):
                         ft.Checkbox(value=False, on_change=change, data=i),
                         # Используем e.control.data, который передаем при клике
                         ft.Text(spans=[ft.TextSpan(i, on_click=click_schedule, data=i)], size=20),
-                        ft.Row(controls=[ft.IconButton(icon=ft.Icons.EDIT_SHARP, on_click=click_edit, data=i),
-                                         ft.IconButton(icon=ft.Icons.DELETE, on_click=click_delete, data=i)], )
+                        ft.Row(controls=[ft.IconButton(
+                            icon=ft.Icons.EDIT_OUTLINED,
+                            icon_color=ft.Colors.BLUE_600,
+                            tooltip="Редактировать",
+                            on_click=click_edit, data=i
+                        ),
+                            ft.IconButton(
+                                icon=ft.Icons.DELETE_OUTLINE,
+                                icon_color=ft.Colors.RED_400,
+                                tooltip="Удалить",
+                                on_click=click_delete, data=i
+                            )], )
                     ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN
                 ),
                 width=400,
@@ -152,7 +186,18 @@ def main(page: ft.Page):
     view_schedule = ft.Row(
         controls=[
             main_column,
-            ft.Column(controls=[ft.CupertinoFilledButton("Создать новое расписание", on_click=get_clicked)], )],
+            ft.Column(
+                controls=[ft.ElevatedButton(
+                    "Создать новое расписание",
+                    icon=ft.Icons.ADD,
+                    bgcolor=ft.Colors.BLUE_600,
+                    color=ft.Colors.WHITE,
+                    style=ft.ButtonStyle(
+                        shape=ft.RoundedRectangleBorder(radius=10),
+                        padding=ft.padding.symmetric(horizontal=20, vertical=15),
+                    ),
+                    on_click=get_clicked
+                )], )],
         expand=True
     )
 
@@ -162,6 +207,43 @@ def main(page: ft.Page):
     ], expand=True)
 
     page.add(dialog_window, layout)
+
+
+def start_tray():
+    global tray_icon
+    if tray_icon is not None:
+        # на всякий случай: если иконка уже есть, просто ничего не делаем
+        return
+
+    image = Image.new("RGB", (64, 64), color="blue")
+
+    image = Image.open("Школьный звонок «ШколоZVOн».png")
+
+    def show_window(icon, item):
+        global tray_icon
+        if app_page is None:
+            return
+        app_page.run_task(restore_window)
+        icon.stop()
+        tray_icon = None  # ← ВАЖНО: сбрасываем ссылку
+
+    def exit_app(icon, item):
+        global tray_icon
+        icon.stop()
+        tray_icon = None
+        os._exit(0)
+
+    async def restore_window():
+        app_page.window.visible = True
+        app_page.update()
+
+    menu = pystray.Menu(
+        pystray.MenuItem("Открыть", show_window, default=True),
+        pystray.MenuItem("Выход", exit_app),
+    )
+
+    tray_icon = pystray.Icon("flet_app", image, "Flet", menu)
+    threading.Thread(target=tray_icon.run, daemon=True).start()
 
 
 ft.app(target=main)
