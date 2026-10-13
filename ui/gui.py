@@ -125,9 +125,9 @@ def main(page: ft.Page):
         return schedule
 
     def new_timetable(e):
+        global edit_mod
         if timetable.value:
             list_bells = []
-
             for i in bell_list.controls[2:]:
                 if i.value:
                     list_bells.append(i.value)
@@ -135,6 +135,7 @@ def main(page: ft.Page):
             if edit_mod:
                 print("[eq")
                 edit_schedule(timetable.value, list_bells)
+                edit_mod = False
             else:
                 print(1212121)
                 schedule_zvonkov.append(timetable.value)
