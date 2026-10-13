@@ -62,3 +62,5 @@ def edit_schedule(schedule: str, calls: list):
         current_schedule.call = calls
         session.commit()
         session.refresh(current_schedule)
+
+
