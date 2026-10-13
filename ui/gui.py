@@ -9,10 +9,10 @@ import flet as ft
 
 
 def main(page: ft.Page):
-    page.window.width=770
-    page.window.height=700
+    page.window.width = 770
+    page.window.height = 700
     page.title = 'ШколоZVOн'
-    page.window.resizable =False
+    page.window.resizable = False
 
     global tim, edit_mod
     edit_mod = False
@@ -21,7 +21,6 @@ def main(page: ft.Page):
     schedule_zvonkov = get_all_schedule()
     print(schedule_zvonkov)
     schedule = []
-
 
     bell_list = ft.Column(
         [
@@ -146,18 +145,19 @@ def main(page: ft.Page):
         timetable.value = ''
         page.update()
 
-    main_column = ft.Column(controls=start(), height=page.window.height,)
+    main_column = ft.Column(controls=start(), height=page.window.height, )
 
     view_schedule = ft.Row(
         controls=[
             main_column,
-            ft.Column(controls=[ft.CupertinoFilledButton("Создать новое расписание", on_click=get_clicked)],)],expand=True
+            ft.Column(controls=[ft.CupertinoFilledButton("Создать новое расписание", on_click=get_clicked)], )],
+        expand=True
     )
 
     layout = ft.Column(controls=[
         view_schedule,
-        ft.Container(content=ft.Text('made by: ofikeku , uroka09'),padding=15,alignment=ft.alignment.center,)
-        ],expand=True)
+        ft.Container(content=ft.Text('made by: ofikeku , uroka09'), padding=15, alignment=ft.alignment.center, )
+    ], expand=True)
 
     page.add(dialog_window, layout)
 
