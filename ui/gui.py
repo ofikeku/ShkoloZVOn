@@ -15,7 +15,8 @@ tray_icon: pystray.Icon | None = None
 
 
 def main(page: ft.Page):
-    page.window.icon = "1.ico"
+    icon_path = os.path.join(os.path.dirname(__file__), "assets", "icon.ico")
+    page.window.icon = "C:/Users/Uroka09/PycharmProjects/ShkoloZVON/assets/icon.ico"
     global app_page
     app_page = page
 
@@ -246,4 +247,4 @@ def start_tray():
     threading.Thread(target=tray_icon.run, daemon=True).start()
 
 
-ft.app(target=main)
+ft.app(target=main,assets_dir="assets")
