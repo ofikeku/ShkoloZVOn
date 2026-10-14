@@ -15,21 +15,18 @@ tray_icon: pystray.Icon | None = None
 
 
 def main(page: ft.Page):
-    icon_path = os.path.join(os.path.dirname(__file__), "assets", "icon.ico")
-    page.window.icon = "C:/Users/Uroka09/PycharmProjects/ShkoloZVON/assets/icon.ico"
+    page.window.icon = "C:/Users/Prog/PycharmProjects/ShkoloZVON/assets/icon.ico"
     global app_page
     app_page = page
 
-
-
-    page.window.width = 770
+    page.window.width = 570
     page.window.height = 700
     page.title = 'ШколоZVOн'
     page.window.resizable = False
     page.window.prevent_close = True
 
-
-    global tim, edit_mod
+    global tim, edit_mod, timetable
+    tim = None
     edit_mod = False
 
     timetable = ft.TextField(label='Название нового расписания')
@@ -58,6 +55,9 @@ def main(page: ft.Page):
 
     def close_dialog(e):
         page.close(dialog_window)
+        global timetable
+        timetable.value = ''
+        page.update()
 
     dialog_window = ft.AlertDialog(
         title=ft.Text("Редактировать задание"),
@@ -75,34 +75,56 @@ def main(page: ft.Page):
 
     def new_bell(e):
         bell_list.controls.append(ft.TextField(label='Время', width=100))
-        # Достаточно обновить только страницу, Flet обновит и диалог
         page.update()
 
     def click_schedule(e):
-        for i in view_schedule.controls[0].controls:
+        for i in view_schedule.controls[-1].controls:
+            print(1)
             if i.data == e.control.data:
                 i.content.controls[0].value = not i.content.controls[0].value
-        page.update()
-        global tim
-        if i.content.controls[0].value:
-            tim = TimerMusic(MusicPlayer().play_music, [MusicHandler().random_music(), 15],
-                             list_time_music=return_bells(e.control.data))
-            tim.start()
-        else:
-            tim.stop()
+            global tim
+            if i.content.controls[0].value:
+                if tim is not None:
+                    page.open(
+                        ft.SnackBar(content=ft.Text("Уже есть запущенное расписание"),
+                                    bgcolor=ft.Colors.RED_400))
+                    i.content.controls[0].value = False
+                    continue
+                tim = TimerMusic(MusicPlayer().play_music, [MusicHandler().random_music(), 15],
+                                 list_time_music=return_bells(e.control.data))
+                tim.start()
+            else:
+                try:
+                    tim.stop()
+                except AttributeError:
+                    pass
+                tim = None
+
+            page.update()
 
     def change(e):
         global tim
         if e.control.value:
+            if tim is not None:
+                page.open(
+                    ft.SnackBar(content=ft.Text("Уже есть запущенное расписание"),
+                                bgcolor=ft.Colors.RED_400))
+                e.control.value = False
+                page.update()
+                return
             tim = TimerMusic(MusicPlayer().play_music, [MusicHandler().random_music(), 15],
                              list_time_music=return_bells(e.control.data))
             tim.start()
         else:
             tim.stop()
+            tim = None
 
     def click_delete(e):
+        global tim
         delite_schedule(e.control.data)
         schedule_zvonkov.remove(e.control.data)
+        tim.stop()
+        tim = None
         main_column.controls = start()
         page.update()
 
@@ -110,6 +132,8 @@ def main(page: ft.Page):
         try:
             tim.stop()
         except NameError:
+            pass
+        except AttributeError:
             pass
         global edit_mod
         edit_mod = True
@@ -128,7 +152,6 @@ def main(page: ft.Page):
                 ft.Row(
                     controls=[
                         ft.Checkbox(value=False, on_change=change, data=i),
-                        # Используем e.control.data, который передаем при клике
                         ft.Text(spans=[ft.TextSpan(i, on_click=click_schedule, data=i)], size=20),
                         ft.Row(controls=[ft.IconButton(
                             icon=ft.Icons.EDIT_OUTLINED,
@@ -144,7 +167,6 @@ def main(page: ft.Page):
                             )], )
                     ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN
                 ),
-                width=400,
                 alignment=ft.alignment.Alignment(0, 0),
                 border_radius=24,
                 padding=20,
@@ -168,11 +190,9 @@ def main(page: ft.Page):
                     list_bells.append(i.value)
 
             if edit_mod:
-                print("[eq")
                 edit_schedule(timetable.value, list_bells)
                 edit_mod = False
             else:
-                print(1212121)
                 schedule_zvonkov.append(timetable.value)
                 create_schedule(timetable.value, list_bells)
 
@@ -182,13 +202,16 @@ def main(page: ft.Page):
         timetable.value = ''
         page.update()
 
-    main_column = ft.Column(controls=start(), height=page.window.height, )
+    main_column = ft.Column(controls=start(), height=page.window.height)
 
-    view_schedule = ft.Row(
+    view_schedule = ft.Column(
         controls=[
-            main_column,
-            ft.Column(
-                controls=[ft.ElevatedButton(
+            ft.Row(
+                controls=[ft.Row([
+                    ft.Icon(ft.Icons.SCHOOL, color=ft.Colors.BLUE_600, size=28),
+                    ft.Text("ШколоЗВОН", size=22, weight=ft.FontWeight.BOLD, color=ft.Colors.BLUE_900),
+                ], spacing=10),
+ft.ElevatedButton(
                     "Создать новое расписание",
                     icon=ft.Icons.ADD,
                     bgcolor=ft.Colors.BLUE_600,
@@ -198,13 +221,15 @@ def main(page: ft.Page):
                         padding=ft.padding.symmetric(horizontal=20, vertical=15),
                     ),
                     on_click=get_clicked
-                )], )],
+                )], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
+            ft.Divider(),
+            main_column],
         expand=True
     )
 
     layout = ft.Column(controls=[
         view_schedule,
-        ft.Container(content=ft.Text('made by: ofikeku , uroka09'), padding=15, alignment=ft.alignment.center, )
+        ft.Container(content=ft.Text('made by: ofikeku, uroka09'), padding=15, alignment=ft.alignment.center)
     ], expand=True)
 
     page.add(dialog_window, layout)
@@ -213,12 +238,9 @@ def main(page: ft.Page):
 def start_tray():
     global tray_icon
     if tray_icon is not None:
-        # на всякий случай: если иконка уже есть, просто ничего не делаем
         return
 
-    image = Image.new("RGB", (64, 64), color="blue")
-
-    image = Image.open("Школьный звонок «ШколоZVOн».png")
+    image = Image.open("icon.ico")
 
     def show_window(icon, item):
         global tray_icon
@@ -226,7 +248,7 @@ def start_tray():
             return
         app_page.run_task(restore_window)
         icon.stop()
-        tray_icon = None  # ← ВАЖНО: сбрасываем ссылку
+        tray_icon = None
 
     def exit_app(icon, item):
         global tray_icon
@@ -247,4 +269,4 @@ def start_tray():
     threading.Thread(target=tray_icon.run, daemon=True).start()
 
 
-ft.app(target=main,assets_dir="assets")
+ft.app(target=main, assets_dir="assets")

@@ -15,6 +15,6 @@ class MusicHandler:
                 self.list_music.append(file)
 
     def random_music(self):
-        print(self.list_music)
+        print(self.list_music, 10)
         random.shuffle(self.list_music)
         return self.list_music[0]

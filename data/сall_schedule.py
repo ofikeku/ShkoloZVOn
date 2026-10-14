@@ -3,7 +3,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship,
 
 DATABASE_URL = "sqlite:///./schedule.db"
 
-engine = create_engine(DATABASE_URL, echo=True)
+engine = create_engine(DATABASE_URL)
 
 
 class Base(DeclarativeBase):
@@ -62,5 +62,3 @@ def edit_schedule(schedule: str, calls: list):
         current_schedule.call = calls
         session.commit()
         session.refresh(current_schedule)
-
-
