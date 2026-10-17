@@ -31,7 +31,7 @@
 
 ### 1. Клонирование репозитория
 ```bash
-git clone https://gitverse.ru
+git clone https://gitverse.ru/ofikeku/ShkoloZVON
 cd ShkoloZVON
 ```
 
@@ -44,13 +44,7 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Установка зависимостей
-Установите все необходимые библиотеки одной командой:
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Запуск приложения
+### 3. Запуск приложения
 ```bash
 python gui.py
 ```
