@@ -30,7 +30,7 @@ def main(page: ft.Page):
 
     timetable = ft.TextField(label='Название нового расписания')
     schedule_zvonkov = get_all_schedule()
-    print(schedule_zvonkov)
+
     schedule = []
 
     bell_list = ft.Column(
@@ -79,24 +79,18 @@ def main(page: ft.Page):
     def click_schedule(e):
         for i in view_schedule.controls[-1].controls:
             global tim
-            print(tim, e.control.data, i.data, i.content.controls[0].value)
-            print(tim is not None, i.data == e.control.data, not i.content.controls[0].value)
             if (tim is not None) and i.data == e.control.data and (not i.content.controls[0].value):
                 page.open(
                     ft.SnackBar(content=ft.Text("Уже есть запущенное расписание"),
                                 bgcolor=ft.Colors.RED_400))
                 i.content.controls[0].value = False
-                print(e.control.data)
                 break
-
-            print(e.control.data)
             if i.data == e.control.data:
                 i.content.controls[0].value = not i.content.controls[0].value
             else:
                 continue
 
             if i.content.controls[0].value:
-                print(e.control.data, 10000000000000000000000000000000000000)
                 tim = TimerMusic(MusicPlayer().play_music, [MusicHandler().random_music(), 60],
                                  list_time_music=return_bells(e.control.data))
                 tim.start()

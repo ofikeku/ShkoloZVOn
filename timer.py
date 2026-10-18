@@ -33,22 +33,16 @@ class TimerMusic:
                 break
 
             time.sleep(5)
-            print(self.list_time_music)
 
             timer = f"{datetime.datetime.now().strftime('%H:%M')}"
-            print(timer)
             for i in self.list_time_music:
-                print(i)
                 if i == timer:
-                    print(98765432345678987654)
                     if self.time_music_callback:
-                        print(123)
                         try:
                             self.time_music_callback(str(MusicHandler().random_music(index)), self.args[1])
                             time.sleep(self.time_playing)
                             index += 1
                         except Exception as e:
-                            print(e)
 
     def stop(self):
         """Останавливает таймер"""
