@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="15317b27-9d7d-4d4b-9662-d747b238e52d" name="Changes" comment="shkolozvon 1.0" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="3JPoLg6HPYOzxEYjnj12FRuCAh6" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Python.gui.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.сall_schedule.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Uroka09/PycharmProjects/ShkoloZVON&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Uroka09\PycharmProjects\ShkoloZVON" />
+      <recent name="C:\Users\Uroka09\PycharmProjects\ShkoloZVON\data" />
+      <recent name="C:\Users\Uroka09\PycharmProjects\ShkoloZVON\logic" />
+      <recent name="C:\Users\Uroka09\PycharmProjects\ShkoloZVON\music" />
+      <recent name="C:\Users\Uroka09\PycharmProjects\ShkoloZVON\music_dir" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-eff1e8def5f5-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.10315.174" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="15317b27-9d7d-4d4b-9662-d747b238e52d" name="Changes" comment="" />
+      <created>1789572010401</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1789572010401</updated>
+      <workItem from="1789572011680" duration="534000" />
+      <workItem from="1789572581860" duration="613000" />
+      <workItem from="1789574302476" duration="862000" />
+      <workItem from="1789662043974" duration="32000" />
+      <workItem from="1789722320275" duration="3048000" />
+      <workItem from="1789933092491" duration="873000" />
+      <workItem from="1790184930437" duration="61000" />
+      <workItem from="1791913328642" duration="10000" />
+    </task>
+    <task id="LOCAL-00001" summary="test commit">
+      <option name="closed" value="true" />
+      <created>1789574860982</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1789574860982</updated>
+    </task>
+    <task id="LOCAL-00002" summary="необязательный коммит, что то с шириной окна и размером кнопки поломалось, хз">
+      <option name="closed" value="true" />
+      <created>1789575092317</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1789575092317</updated>
+    </task>
+    <task id="LOCAL-00003" summary="resizable">
+      <option name="closed" value="true" />
+      <created>1789722809964</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1789722809964</updated>
+    </task>
+    <task id="LOCAL-00004" summary="tim.stop()">
+      <option name="closed" value="true" />
+      <created>1789933999252</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1789933999253</updated>
+    </task>
+    <task id="LOCAL-00005" summary="много картинок">
+      <option name="closed" value="true" />
+      <created>1791922389241</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1791922389241</updated>
+    </task>
+    <task id="LOCAL-00006" summary="посхалки + иконка">
+      <option name="closed" value="true" />
+      <created>1791924177617</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1791924177617</updated>
+    </task>
+    <task id="LOCAL-00007" summary="каммит">
+      <option name="closed" value="true" />
+      <created>1792331216233</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1792331216233</updated>
+    </task>
+    <task id="LOCAL-00008" summary="test test">
+      <option name="closed" value="true" />
+      <created>1792331592114</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1792331592114</updated>
+    </task>
+    <task id="LOCAL-00009" summary="shkolozvon 1.0">
+      <option name="closed" value="true" />
+      <created>1792332197760</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1792332197760</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="test commit" />
+    <MESSAGE value="необязательный коммит, что то с шириной окна и размером кнопки поломалось, хз" />
+    <MESSAGE value="resizable" />
+    <MESSAGE value="tim.stop()" />
+    <MESSAGE value="много картинок" />
+    <MESSAGE value="посхалки + иконка" />
+    <MESSAGE value="каммит" />
+    <MESSAGE value="test test" />
+    <MESSAGE value="shkolozvon 1.0" />
+    <option name="LAST_COMMIT_MESSAGE" value="shkolozvon 1.0" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/data/music.py</url>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/ShkoloZVON$gui.coverage" NAME="gui Coverage Results" MODIFIED="1789722351070" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/ui" />
+  </component>
+</project>
