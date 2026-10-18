@@ -45,6 +45,7 @@ def main(page: ft.Page):
         scroll=ft.ScrollMode.AUTO
     )
 
+
     def on_window_event(e):
         if e.data == "close" or str(e.type) == "WindowEventType.CLOSE":
             page.window.visible = False
