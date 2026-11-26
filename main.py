@@ -15,6 +15,7 @@ tray_icon: pystray.Icon | None = None
 
 def main(page: ft.Page):
     page.window.icon = "icon.ico"
+    page.theme_mode = ft.ThemeMode.LIGHT
     global app_page
     app_page = page
 
@@ -36,7 +37,7 @@ def main(page: ft.Page):
     bell_list = ft.Column(
         [
             ft.TextField(label='Название расписания'),
-            ft.Button('Добавить звонок', on_click=lambda e: new_bell(e))
+            ft.Button('Добавить урок', on_click=lambda e: new_bell(e))
         ],
         spacing=15,
         width=450,
@@ -68,12 +69,59 @@ def main(page: ft.Page):
     )
 
     def get_clicked(e):
-        bell_list.controls = [timetable, ft.Button('Добавить звонок', on_click=new_bell)]
+        bell_list.controls = [timetable, ft.Button('Добавить урок', on_click=new_bell)]
         dialog_window.open = True
         page.update()
 
     def new_bell(e):
-        bell_list.controls.append(ft.TextField(label='Время', width=100))
+        bell_list.controls.append(
+            ft.Row(
+                controls=[
+                    ft.Text(f"{len(bell_list.controls) - 1} урок"),
+                    ft.TextField(
+                        label='Время',
+                        width=100,
+                        hint_text='00:00',
+                        max_length=5,
+                        input_filter=ft.InputFilter(
+                            allow=True,
+                            regex_string=r"^[0-9:]*$",
+                            replacement_string=""
+                        )
+                    ),
+                    ft.Text("-"),
+                    ft.TextField(
+                        label='Время',
+                        width=100,
+                        hint_text='00:00',
+                        max_length=5,
+                        input_filter=ft.InputFilter(
+                            allow=True,
+                            regex_string=r"^[0-9:]*$",
+                            replacement_string=""
+                        )
+                    )
+                ],
+                spacing=10
+            )
+        )
+
+        #       bell_list.controls.append(ft.TextField(label='Время',
+        #                                              width=100,
+        #                                              input_filter=ft.InputFilter(allow=True,
+        #                                                                         regex_string=r"^[0-9:]*$",
+        #                                                                          replacement_string=""),
+        #                                              hint_text='00:00',
+        #                                            max_length=5))
+        #
+        #        bell_list.controls.append(ft.TextField(label='Время',
+        #                                               width=100,
+        #                                               input_filter=ft.InputFilter(allow=True,
+        #                                                                           regex_string=r"^[0-9:]*$",
+        #                                                                           replacement_string=""),
+        #                                               hint_text='00:00',
+        #                                               max_length=5))
+
         page.update()
 
     def click_schedule(e):
@@ -91,7 +139,7 @@ def main(page: ft.Page):
                 continue
 
             if i.content.controls[0].value:
-                tim = TimerMusic(MusicPlayer().play_music, [MusicHandler().random_music(), 60],
+                tim = TimerMusic(MusicPlayer().play_music, [MusicHandler().random_music(1), 60],
                                  list_time_music=return_bells(e.control.data))
                 tim.start()
             else:
@@ -138,17 +186,46 @@ def main(page: ft.Page):
     def click_edit(e):
         try:
             tim.stop()
-        except NameError:
-            pass
-        except AttributeError:
+        except (NameError, AttributeError):
             pass
         global edit_mod
         edit_mod = True
         timetable.value = e.control.data
-        list_edit = [timetable, ft.Button('Добавить звонок', on_click=new_bell)]  # не знаю как назвать
-        for i in return_bells(e.control.data):
-            list_edit.append(ft.TextField(label="Время", value=i, width=100))
+        list_edit = [
+            timetable,
+            ft.Button('Добавить урок', on_click=new_bell)
+        ]
+        bells = return_bells(e.control.data)
+        for i in range(1, len(bells), 4):
+            list_edit.append(ft.Row(controls=[
+                ft.Text(f"{len(list_edit) - 1} урок"),
+                ft.TextField(
+                    label="Время",
+                    value=bells[i],
+                    width=100,
+                    max_length=5,
+                    input_filter=ft.InputFilter(
+                        allow=True,
+                        regex_string=r"^[0-9:]*$",
+                        replacement_string=""
+                    )
+                ),
+                ft.Text("-"),
+                ft.TextField(
+                    label="Время",
+                    value=bells[i + 2] if i + 2 < len(bells) else "",
+                    width=100,
+                    max_length=5,
+                    input_filter=ft.InputFilter(
+                        allow=True,
+                        regex_string=r"^[0-9:]*$",
+                        replacement_string=""
+                    )
+                )],
+                spacing=10))
+
         bell_list.controls = list_edit
+
         dialog_window.open = True
         page.update()
 
@@ -190,11 +267,19 @@ def main(page: ft.Page):
 
     def new_timetable(e):
         global edit_mod, tim
+
         if timetable.value:
             list_bells = []
-            for i in bell_list.controls[2:]:
-                if i.value:
-                    list_bells.append(i.value)
+
+            for item in bell_list.controls[2:]:
+                if isinstance(item, ft.Row):
+                    for field in item.controls:
+                        if field.value:
+                            list_bells.append(field.value)
+
+                elif isinstance(item, ft.TextField):
+                    if item.value:
+                        list_bells.append(item.value)
 
             if edit_mod:
                 edit_schedule(timetable.value, list_bells)
@@ -205,6 +290,7 @@ def main(page: ft.Page):
                     tim.stop()
                 except AttributeError:
                     pass
+
                 tim = None
                 schedule_zvonkov.append(timetable.value)
                 create_schedule(timetable.value, list_bells)
@@ -225,16 +311,16 @@ def main(page: ft.Page):
                     ft.Text("ШколоЗВОН", size=22, weight=ft.FontWeight.BOLD, color=ft.Colors.BLUE_900),
                 ], spacing=10),
                     ft.ElevatedButton(
-                    "Создать новое расписание",
-                    icon=ft.Icons.ADD,
-                    bgcolor=ft.Colors.BLUE_600,
-                    color=ft.Colors.WHITE,
-                    style=ft.ButtonStyle(
-                        shape=ft.RoundedRectangleBorder(radius=10),
-                        padding=ft.padding.symmetric(horizontal=20, vertical=15),
-                    ),
-                    on_click=get_clicked
-                )], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
+                        "Создать новое расписание",
+                        icon=ft.Icons.ADD,
+                        bgcolor=ft.Colors.BLUE_600,
+                        color=ft.Colors.WHITE,
+                        style=ft.ButtonStyle(
+                            shape=ft.RoundedRectangleBorder(radius=10),
+                            padding=ft.padding.symmetric(horizontal=20, vertical=15),
+                        ),
+                        on_click=get_clicked
+                    )], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
             ft.Divider(),
             main_column],
         expand=True, height=page.window.height, scroll=ft.ScrollMode.AUTO

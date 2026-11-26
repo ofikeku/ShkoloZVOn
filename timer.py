@@ -43,6 +43,7 @@ class TimerMusic:
                             time.sleep(self.time_playing)
                             index += 1
                         except Exception as e:
+                            pass
 
     def stop(self):
         """Останавливает таймер"""
